@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { courses } from "@/data/courses";
 import { CourseIcon } from "@/components/CourseIcon";
@@ -82,36 +83,52 @@ export default function Home() {
             {courses.map((c) => (
               <article
                 key={c.slug}
-                className="card-glow flex flex-col rounded-lg border border-white/5 bg-card p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-accent"
+                className="card-glow flex flex-col overflow-hidden rounded-lg border border-white/5 bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-accent"
               >
-                <div className={`mb-5 flex justify-center ${iconColor[c.icon]}`}>
-                  <CourseIcon name={c.icon} className="h-11 w-11" />
-                </div>
-                <h3 className="mb-4 text-center text-lg font-semibold">
-                  {c.title}{" "}
-                  <span className="whitespace-nowrap text-muted">({c.hours})</span>
-                </h3>
-                <p className="mb-5 flex-grow text-sm text-muted">{c.desc}</p>
-                <ul className="mb-6 space-y-3 text-sm text-muted">
-                  <li className="flex items-start gap-2.5">
-                    <span className="text-accent">
-                      <UserIcon />
-                    </span>
-                    <span>{c.audienceShort}</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="text-accent">
-                      <AimIcon />
-                    </span>
-                    <span>{c.outcomeShort}</span>
-                  </li>
-                </ul>
+                {/* Grafika nagłówka karty 16:9, klikalna jak „Zobacz szczegóły” */}
                 <Link
                   href={`/kursy/${c.slug}/`}
-                  className="mt-auto block rounded border border-accent/30 py-3 text-center text-sm text-accent transition-colors hover:border-accent hover:bg-accent/10"
+                  tabIndex={-1}
+                  className="relative block aspect-video overflow-hidden rounded-t-lg bg-black"
                 >
-                  ZOBACZ SZCZEGÓŁY &rarr;
+                  <Image
+                    src={c.image}
+                    alt={c.imageAlt}
+                    fill
+                    sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw"
+                    className="object-cover"
+                  />
                 </Link>
+                <div className="flex flex-grow flex-col p-7">
+                  <div className={`mb-5 flex justify-center ${iconColor[c.icon]}`}>
+                    <CourseIcon name={c.icon} className="h-11 w-11" />
+                  </div>
+                  <h3 className="mb-4 text-center text-lg font-semibold">
+                    {c.title}{" "}
+                    <span className="whitespace-nowrap text-muted">({c.hours})</span>
+                  </h3>
+                  <p className="mb-5 flex-grow text-sm text-muted">{c.desc}</p>
+                  <ul className="mb-6 space-y-3 text-sm text-muted">
+                    <li className="flex items-start gap-2.5">
+                      <span className="text-accent">
+                        <UserIcon />
+                      </span>
+                      <span>{c.audienceShort}</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <span className="text-accent">
+                        <AimIcon />
+                      </span>
+                      <span>{c.outcomeShort}</span>
+                    </li>
+                  </ul>
+                  <Link
+                    href={`/kursy/${c.slug}/`}
+                    className="mt-auto block rounded border border-accent/30 py-3 text-center text-sm text-accent transition-colors hover:border-accent hover:bg-accent/10"
+                  >
+                    ZOBACZ SZCZEGÓŁY &rarr;
+                  </Link>
+                </div>
               </article>
             ))}
           </div>

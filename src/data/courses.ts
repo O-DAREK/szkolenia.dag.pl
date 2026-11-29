@@ -5,6 +5,9 @@
 export type Course = {
   slug: string;
   icon: "shield" | "key" | "link" | "target";
+  image: string; // grafika na górze karty (16:9), z public/
+  imageAlt: string;
+  ogImage: string; // pełna grafika z tekstem do og:image podstrony
   title: string;
   hours: string; // etykieta w nawiasie na karcie
   cost: "Bezpłatny" | "Płatny";
@@ -24,6 +27,9 @@ export const courses: Course[] = [
   {
     slug: "szkolenie-dla-firm",
     icon: "shield",
+    image: "/img/kursy/szkolenie-dla-firm-kafel.webp",
+    imageAlt: "Neonowa tarcza z grupą osób — szkolenie z cyberbezpieczeństwa dla zespołu",
+    ogImage: "/img/kursy/szkolenie-dla-firm-og.png",
     title: "Szkolenie dla firm",
     hours: "2h",
     cost: "Płatny",
@@ -58,6 +64,9 @@ export const courses: Course[] = [
   {
     slug: "kurs-podstawowy",
     icon: "key",
+    image: "/img/kursy/kurs-podstawowy-kafel.webp",
+    imageAlt: "Neonowa tarcza z kłódką — kurs podstawowy cyberbezpieczeństwa",
+    ogImage: "/img/kursy/kurs-podstawowy-og.png",
     title: "Kurs podstawowy",
     hours: "4h",
     cost: "Bezpłatny",
@@ -93,6 +102,9 @@ export const courses: Course[] = [
   {
     slug: "kurs-sredniozaawansowany",
     icon: "link",
+    image: "/img/kursy/kurs-sredniozaawansowany-kafel.webp",
+    imageAlt: "Neonowe serwery i sieć z tarczą — kurs średniozaawansowany",
+    ogImage: "/img/kursy/kurs-sredniozaawansowany-og.png",
     title: "Kurs średniozaawansowany",
     hours: "9h",
     cost: "Płatny",
@@ -128,6 +140,9 @@ export const courses: Course[] = [
   {
     slug: "kurs-zaawansowany",
     icon: "target",
+    image: "/img/kursy/kurs-zaawansowany-kafel.webp",
+    imageAlt: "Neonowy monitor z wykresem i lupą — kurs threat huntingu",
+    ogImage: "/img/kursy/kurs-zaawansowany-og.png",
     title: "Kurs zaawansowany",
     hours: "24h",
     cost: "Płatny",

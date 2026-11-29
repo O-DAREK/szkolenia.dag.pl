@@ -25,6 +25,26 @@ export async function generateMetadata({
     title: course.title,
     description: course.ldDesc,
     alternates: { canonical: `/kursy/${course.slug}/` },
+    // Pełny adres: metadataBase w layout.tsx wskazuje soc.dag.pl
+    openGraph: {
+      title: course.title,
+      description: course.ldDesc,
+      type: "website",
+      locale: "pl_PL",
+      url: `https://szkolenia.dag.pl/kursy/${course.slug}/`,
+      images: [
+        {
+          url: `https://szkolenia.dag.pl${course.ogImage}`,
+          width: 2560,
+          height: 1440,
+          alt: course.imageAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: [`https://szkolenia.dag.pl${course.ogImage}`],
+    },
   };
 }
 
