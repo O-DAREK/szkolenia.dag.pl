@@ -7,10 +7,10 @@ export function SiteFooter() {
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/logo-szkolenia-dag-jasne.png"
+            src="/logo-szkolenia-dag-zielone.png"
             alt="SZKOLENIA.DAG"
-            width={920}
-            height={120}
+            width={1839}
+            height={240}
             className="mb-4 h-8 w-auto"
           />
           <p className="mb-5 text-sm text-muted">

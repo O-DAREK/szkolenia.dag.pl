@@ -15,10 +15,10 @@ export function SiteHeader({ cta = DEFAULT_CTA }: { cta?: Cta }) {
         <Link href="/" className="flex items-center" aria-label="szkolenia.dag.pl – strona główna">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/logo-szkolenia-dag-jasne.png"
+            src="/logo-szkolenia-dag-zielone.png"
             alt="SZKOLENIA.DAG"
-            width={920}
-            height={120}
+            width={1839}
+            height={240}
             className="h-7 w-auto md:h-9"
           />
         </Link>
