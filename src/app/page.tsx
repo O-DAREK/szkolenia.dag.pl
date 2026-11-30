@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { courses } from "@/data/courses";
-import { CourseIcon } from "@/components/CourseIcon";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -48,13 +47,6 @@ const AimIcon = () => (
   </svg>
 );
 
-// Każdy kurs ma własny kolor ikony
-const iconColor: Record<string, string> = {
-  shield: "text-accent",
-  key: "text-accent2",
-  link: "text-pink",
-  target: "text-price",
-};
 
 export default function Home() {
   return (
@@ -83,26 +75,24 @@ export default function Home() {
             {courses.map((c) => (
               <article
                 key={c.slug}
-                className="card-glow flex flex-col overflow-hidden rounded-lg border border-white/5 bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-accent"
+                className="card-glow flex flex-col rounded-lg border border-white/5 bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-accent"
               >
-                {/* Grafika nagłówka karty 16:9, klikalna jak „Zobacz szczegóły” */}
-                <Link
-                  href={`/kursy/${c.slug}/`}
-                  tabIndex={-1}
-                  className="relative block aspect-video overflow-hidden rounded-t-lg bg-black"
-                >
-                  <Image
-                    src={c.image}
-                    alt={c.imageAlt}
-                    fill
-                    sizes="(min-width: 1024px) 340px, (min-width: 768px) 50vw, 100vw"
-                    className="object-cover"
-                  />
-                </Link>
                 <div className="flex flex-grow flex-col p-7">
-                  <div className={`mb-5 flex justify-center ${iconColor[c.icon]}`}>
-                    <CourseIcon name={c.icon} className="h-11 w-11" />
-                  </div>
+                  {/* Grafika kursu w miejscu dawnej ikony. Czarne tło znika
+                      (mix-blend-mode: lighten), zostaje neon na tle karty. */}
+                  <Link
+                    href={`/kursy/${c.slug}/`}
+                    tabIndex={-1}
+                    className="relative -mx-4 -mt-3 mb-3 block aspect-video"
+                  >
+                    <Image
+                      src={c.image}
+                      alt={c.imageAlt}
+                      fill
+                      sizes="(min-width: 1024px) 320px, (min-width: 768px) 50vw, 100vw"
+                      className="object-cover mix-blend-lighten"
+                    />
+                  </Link>
                   <h3 className="mb-4 text-center text-lg font-semibold">
                     {c.title}{" "}
                     <span className="whitespace-nowrap text-muted">({c.hours})</span>
