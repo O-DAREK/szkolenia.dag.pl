@@ -8,15 +8,14 @@
   }
 }
 
-/* Tło sekcji hero — siatka punktów jak na makiecie (docs/projekt-graficzny-wytyczne.jpg) */
+/* Tło sekcji hero — poświata cyjan/fiolet, bez siatki punktów */
 .hero-grid {
   background-color: #0b0d24;
   background-image:
     radial-gradient(ellipse 60% 70% at 25% 0%, rgba(34, 211, 238, 0.22), transparent 70%),
-    radial-gradient(ellipse 60% 70% at 80% 10%, rgba(168, 85, 247, 0.25), transparent 70%),
-    radial-gradient(circle, rgba(165, 180, 252, 0.22) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 26px 26px;
-  background-position: center top, center top, center;
+    radial-gradient(ellipse 60% 70% at 80% 10%, rgba(168, 85, 247, 0.25), transparent 70%);
+  background-size: 100% 100%, 100% 100%;
+  background-position: center top, center top;
 }
 
 /* Tekst w gradiencie cyjan → fiolet → róż (nagłówek strony głównej) */
