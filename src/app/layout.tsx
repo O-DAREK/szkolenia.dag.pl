@@ -19,11 +19,6 @@ const display = Exo_2({
   display: "swap",
 });
 
-// Identyfikator Google Analytics (Google Tag). Ustaw w .env.local:
-//   NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX
-// Bez tej zmiennej GA się nie ładuje i żadne cookies nie są zapisywane.
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
-
 export const metadata: Metadata = {
   title: {
     default: "SOC.DAG — Kursy cyberbezpieczeństwa",
@@ -42,34 +37,7 @@ export default function RootLayout({
   return (
     <html lang="pl" className={`${inter.variable} ${display.variable}`}>
       <body className="min-h-screen bg-bgdark font-sans text-main antialiased">
-        {/* Google Tag (Consent Mode v2) — domyślnie wszystko 'denied',
-            więc bez zgody użytkownika nie zapisujemy żadnych cookies. */}
-        {GA_ID && (
-          <>
-            <Script id="gtag-consent-default" strategy="beforeInteractive">
-              {`
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('consent', 'default', {
-                  'ad_storage': 'denied',
-                  'ad_user_data': 'denied',
-                  'ad_personalization': 'denied',
-                  'analytics_storage': 'denied'
-                });
-              `}
-            </Script>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-              strategy="afterInteractive"
-            />
-            <Script id="gtag-init" strategy="afterInteractive">
-              {`
-                gtag('js', new Date());
-                gtag('config', '${GA_ID}', { 'anonymize_ip': true });
-              `}
-            </Script>
-          </>
-        )}
+        {/* Google Analytics (kontener GTM) ładuje się dopiero po zgodzie, patrz CookieConsent. */}
 
         {/* Pasek nawigacji między stronami DAG (dag.pl, soc, os, szkolenia), wstawiany na samą górę. */}
         <Script src="/dag-pasek/pasek.js" strategy="afterInteractive" />

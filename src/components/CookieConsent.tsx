@@ -2,21 +2,23 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import {
+  CONSENT_KEY,
+  OPEN_CONSENT_EVENT,
+  loadAnalytics,
+  removeAnalyticsCookies,
+} from "@/lib/analytics";
 
-// Zgoda na cookies analityczne (Google Tag / Google Analytics).
-// Zbieramy WYŁĄCZNIE cookies potrzebne Google Tag — bez zgody nic nie zapisujemy
-// (Consent Mode startuje z analytics_storage: 'denied', patrz layout.tsx).
-const KEY = "cookie-consent"; // "granted" | "denied"
+// Zgoda na cookies analityczne (Google Analytics przez Google Tag Manager).
+// Bez zgody tag Google w ogóle się nie ładuje, więc nic nie trafia do Google
+// i nie powstają żadne pliki cookie.
 
-declare global {
-  interface Window {
-    gtag?: (...args: unknown[]) => void;
-  }
-}
-
-function updateConsent(state: "granted" | "denied") {
-  if (typeof window !== "undefined" && typeof window.gtag === "function") {
-    window.gtag("consent", "update", { analytics_storage: state });
+function readConsent(): string | null {
+  try {
+    return localStorage.getItem(CONSENT_KEY);
+  } catch {
+    // Brak dostępu do localStorage (tryb prywatny): traktujemy jak brak decyzji.
+    return null;
   }
 }
 
@@ -24,24 +26,45 @@ export function CookieConsent() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem(KEY);
-      if (stored === "granted") updateConsent("granted");
-      if (stored !== "granted" && stored !== "denied") setVisible(true);
-    } catch {
-      // Brak dostępu do localStorage (tryb prywatny) — pokaż baner.
+    const stored = readConsent();
+    if (stored === "granted") {
+      loadAnalytics();
+    }
+    if (stored === "denied") {
+      // Tag Google zdąża zapisać _ga_* jeszcze przy zamykaniu strony po wycofaniu zgody,
+      // dlatego przy odmowie sprzątamy ciasteczka GA przy każdym wczytaniu.
+      removeAnalyticsCookies();
+    }
+    if (stored !== "granted" && stored !== "denied") {
       setVisible(true);
     }
+
+    // Link „Ustawienia cookies” w stopce otwiera baner ponownie.
+    const open = () => setVisible(true);
+    window.addEventListener(OPEN_CONSENT_EVENT, open);
+    return () => window.removeEventListener(OPEN_CONSENT_EVENT, open);
   }, []);
 
   function choose(state: "granted" | "denied") {
+    const previous = readConsent();
     try {
-      localStorage.setItem(KEY, state);
+      localStorage.setItem(CONSENT_KEY, state);
     } catch {
       /* ignorujemy brak localStorage */
     }
-    updateConsent(state);
     setVisible(false);
+
+    if (state === "granted") {
+      loadAnalytics();
+      return;
+    }
+
+    // Wycofanie zgody: usuwamy ciasteczka GA i przeładowujemy stronę,
+    // żeby wyłączyć tag Google, który już działa.
+    if (previous === "granted" || window.dagAnalyticsLoaded) {
+      removeAnalyticsCookies();
+      window.location.reload();
+    }
   }
 
   if (!visible) return null;
@@ -68,14 +91,14 @@ export function CookieConsent() {
           <button
             type="button"
             onClick={() => choose("denied")}
-            className="rounded border border-muted px-5 py-2.5 text-sm font-semibold text-main transition-colors hover:border-accent hover:text-accent"
+            className="rounded border border-accent px-5 py-2.5 text-sm font-semibold text-main transition-colors hover:bg-accent hover:text-white"
           >
             Odrzucam
           </button>
           <button
             type="button"
             onClick={() => choose("granted")}
-            className="rounded border border-accent bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-dark"
+            className="rounded border border-accent px-5 py-2.5 text-sm font-semibold text-main transition-colors hover:bg-accent hover:text-white"
           >
             Akceptuję
           </button>
