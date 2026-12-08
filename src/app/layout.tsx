@@ -71,6 +71,9 @@ export default function RootLayout({
           </>
         )}
 
+        {/* Pasek nawigacji między stronami DAG (dag.pl, soc, os, szkolenia), wstawiany na samą górę. */}
+        <Script src="/dag-pasek/pasek.js" strategy="afterInteractive" />
+
         {children}
 
         <CookieConsent />

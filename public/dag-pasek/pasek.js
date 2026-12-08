@@ -1,0 +1,86 @@
+/*
+ * Pasek nawigacji między stronami DAG: dag.pl, soc.dag.pl, os.dag.pl, szkolenia.dag.pl.
+ * Wstawia na samą górę strony wiersz logotypów. Logo bieżącej strony jest jaśniejsze.
+ * Ten sam plik jest na każdej stronie, w folderze /dag-pasek/ razem z logotypami.
+ */
+(function () {
+  if (document.getElementById("dag-pasek")) {
+    return;
+  }
+
+  var strony = [
+    { id: "dag", adres: "https://dag.pl/", nazwa: "DAG", szer: 162 },
+    { id: "soc", adres: "https://soc.dag.pl/", nazwa: "SOC.DAG", szer: 282 },
+    { id: "os", adres: "https://os.dag.pl/", nazwa: "OS.DAG", szer: 243 },
+    { id: "szkolenia", adres: "https://szkolenia.dag.pl/", nazwa: "SZKOLENIA.DAG", szer: 462 }
+  ];
+
+  // Bieżąca strona po nazwie hosta (window.dagPasekStrona tylko do testów lokalnych).
+  var host = location.hostname.replace(/^www\./, "");
+  var biezaca = window.dagPasekStrona || (host === "dag.pl" ? "dag" : host.split(".")[0]);
+
+  // Strony z menu przyklejonym na stałe (position: fixed) do góry ekranu.
+  // Pasek przesuwa takie menu w dół o swoją wysokość, dopóki sam jest widoczny.
+  var przesun = {
+    dag: "header:not(.clone){top:var(--dag-pasek-off,0px)!important;transition:none!important}",
+    soc: "header.fixed.top-0{top:var(--dag-pasek-off,0px)!important;transition-property:background-color,box-shadow,padding!important}"
+  }[biezaca];
+
+  var css =
+    "#dag-pasek{position:relative;z-index:1000;display:flex;align-items:center;gap:28px;" +
+    "height:36px;margin:0;padding:0 20px;box-sizing:border-box;background:#0b0b0c;" +
+    "border-bottom:1px solid rgba(255,255,255,.08);overflow-x:auto;scrollbar-width:none}" +
+    "#dag-pasek::-webkit-scrollbar{display:none}" +
+    "#dag-pasek a{display:flex;align-items:center;flex:none;height:100%;margin:0;padding:0;" +
+    "border:0;background:none;text-decoration:none;opacity:.4;transition:opacity .15s}" +
+    "#dag-pasek a:hover,#dag-pasek a:focus-visible{opacity:.8}" +
+    "#dag-pasek a[aria-current]{opacity:1}" +
+    "#dag-pasek img{display:block;height:16px;width:auto;max-width:none;margin:0;border:0}" +
+    "@media (max-width:480px){#dag-pasek{gap:18px;height:32px;padding:0 14px}" +
+    "#dag-pasek img{height:13px}}" +
+    (przesun || "");
+
+  var styl = document.createElement("style");
+  styl.id = "dag-pasek-styl";
+  styl.textContent = css;
+  (document.head || document.documentElement).appendChild(styl);
+
+  var pasek = document.createElement("nav");
+  pasek.id = "dag-pasek";
+  pasek.setAttribute("aria-label", "Strony DAG");
+  strony.forEach(function (s) {
+    var a = document.createElement("a");
+    a.href = s.adres;
+    a.title = s.nazwa;
+    if (s.id === biezaca) {
+      a.setAttribute("aria-current", "page");
+    }
+    var img = document.createElement("img");
+    img.src = "/dag-pasek/" + s.id + ".png";
+    img.alt = s.nazwa;
+    img.width = Math.round(s.szer * 16 / 60);
+    img.height = 16;
+    a.appendChild(img);
+    pasek.appendChild(a);
+  });
+
+  function ustawPrzesuniecie() {
+    var odstep = Math.max(0, pasek.offsetHeight - window.pageYOffset);
+    document.documentElement.style.setProperty("--dag-pasek-off", odstep + "px");
+  }
+
+  function wstaw() {
+    document.body.insertBefore(pasek, document.body.firstChild);
+    if (przesun) {
+      ustawPrzesuniecie();
+      window.addEventListener("scroll", ustawPrzesuniecie, { passive: true });
+      window.addEventListener("resize", ustawPrzesuniecie);
+    }
+  }
+
+  if (document.body) {
+    wstaw();
+  } else {
+    document.addEventListener("DOMContentLoaded", wstaw);
+  }
+})();
