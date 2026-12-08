@@ -25,6 +25,14 @@ export function loadAnalytics() {
     // eslint-disable-next-line prefer-rest-params
     window.dataLayer!.push(arguments);
   };
+  // Tylko statystyki: funkcje reklamowe Google (remarketing, sygnały reklamowe) zawsze wyłączone,
+  // zgodnie z polityką cookies. Tagi Google w kontenerze GTM respektują ten tryb zgody.
+  window.gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted",
+  });
   window.gtag("js", new Date());
 
   const script = document.createElement("script");
