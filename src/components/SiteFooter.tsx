@@ -73,6 +73,12 @@ export function SiteFooter() {
                 </a>
               </li>
             ))}
+            <li>
+              {/* Oferta open source i AI z gwarancją: os.dag.pl */}
+              <a href="https://os.dag.pl/" className="transition-colors hover:text-accent">
+                Open source i AI z gwarancją
+              </a>
+            </li>
           </ul>
         </div>
 
