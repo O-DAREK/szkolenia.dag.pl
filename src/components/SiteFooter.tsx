@@ -42,12 +42,19 @@ export function SiteFooter() {
               { label: "FAQ", href: "/faq/" },
               { label: "Kontakt", href: "/kontakt/" },
               { label: "Regulamin", href: "/regulamin/" },
-              { label: "Polityka cookies", href: "/polityka-cookies/" },
+              { label: "Polityka prywatności", href: "/polityka-prywatnosci/" },
             ].map((link) => (
               <li key={link.label}>
-                <Link href={link.href} className="transition-colors hover:text-accent">
-                  {link.label}
-                </Link>
+                {link.href.startsWith("/polityka-prywatnosci/") ? (
+                  // Wspólna polityka wszystkich stron DAG to zwykły plik w public/, nie strona Next.js.
+                  <a href={link.href} className="transition-colors hover:text-accent">
+                    {link.label}
+                  </a>
+                ) : (
+                  <Link href={link.href} className="transition-colors hover:text-accent">
+                    {link.label}
+                  </Link>
+                )}
               </li>
             ))}
             <li>

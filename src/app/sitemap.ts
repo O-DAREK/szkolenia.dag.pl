@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/faq/",
     "/kontakt/",
     "/regulamin/",
-    "/polityka-cookies/",
+    "/polityka-prywatnosci/",
   ];
   const coursePaths = courses.map((c) => `/kursy/${c.slug}/`);
 

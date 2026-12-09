@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import {
   CONSENT_KEY,
   OPEN_CONSENT_EVENT,
@@ -36,6 +35,10 @@ export function CookieConsent() {
       removeAnalyticsCookies();
     }
     if (stored !== "granted" && stored !== "denied") {
+      setVisible(true);
+    }
+    // Link „Ustawienia cookies” z polityki prywatności prowadzi na /#ustawienia-cookies.
+    if (window.location.hash === "#ustawienia-cookies") {
       setVisible(true);
     }
 
@@ -82,9 +85,9 @@ export function CookieConsent() {
           na stronie. To jedyne cookies, jakie zbieramy — nie stosujemy
           reklamowych ani śledzących. Bez Twojej zgody nie zapisujemy żadnych
           plików cookie. Szczegóły w{" "}
-          <Link href="/polityka-cookies/" className="text-accent hover:underline">
-            polityce cookies
-          </Link>
+          <a href="/polityka-prywatnosci/" className="text-accent hover:underline">
+            polityce prywatności
+          </a>
           .
         </p>
         <div className="flex shrink-0 gap-3">
