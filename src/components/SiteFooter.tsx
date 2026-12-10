@@ -8,7 +8,7 @@ export function SiteFooter() {
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/logo-szkolenia-dag-zielone.png"
+            src="/logo-szkolenia-dag-biale.png"
             alt="SZKOLENIA.DAG"
             width={1839}
             height={240}
