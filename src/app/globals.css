@@ -8,38 +8,44 @@
   }
 }
 
-/* Tło sekcji hero — poświata cyjan/fiolet, bez siatki punktów */
+/* Tło sekcji hero — poświata fioletowa, bez siatki punktów */
 .hero-grid {
-  background-color: #0b0d24;
+  background-color: #10121b;
   background-image:
-    radial-gradient(ellipse 60% 70% at 25% 0%, rgba(34, 211, 238, 0.22), transparent 70%),
-    radial-gradient(ellipse 60% 70% at 80% 10%, rgba(168, 85, 247, 0.25), transparent 70%);
+    radial-gradient(ellipse 60% 70% at 25% 0%, rgba(117, 103, 240, 0.26), transparent 70%),
+    radial-gradient(ellipse 60% 70% at 80% 10%, rgba(157, 147, 245, 0.16), transparent 70%);
   background-size: 100% 100%, 100% 100%;
   background-position: center top, center top;
 }
 
-/* Tekst w gradiencie cyjan → fiolet → róż (nagłówek strony głównej) */
+/* Tekst w gradiencie jasny fiolet → fiolet → róż (nagłówek strony głównej) */
 .text-gradient {
-  background-image: linear-gradient(90deg, #22d3ee, #a855f7 55%, #f472b6);
+  background-image: linear-gradient(90deg, #9d93f5, #7567f0 55%, #f472b6);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
+/* Tekst w kolorze akcentu: jaśniejszy odcień fioletu, czytelny na ciemnym tle
+   (kontrast ok. 7:1; sam #7567f0 na #10121b ma tylko 4,4:1). */
+.text-accent {
+  color: #9d93f5;
+}
+
 /* Przyciski główne (klasa bg-accent w nagłówku, formularzach, cookies, CTA):
-   gradient cyjan → fiolet i ciemny tekst dla kontrastu. Reguła stoi po
+   gradient fiolet → jasny fiolet i ciemny tekst dla kontrastu. Reguła stoi po
    @tailwind utilities, więc nadpisuje text-white i kolor tła. */
 .bg-accent {
-  background-image: linear-gradient(90deg, #22d3ee, #a855f7);
+  background-image: linear-gradient(90deg, #7567f0, #9d93f5);
   border-color: transparent !important;
-  color: #0d1029 !important;
+  color: #10121b !important;
 }
 .bg-accent:hover {
   filter: brightness(1.12);
-  box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
+  box-shadow: 0 0 18px rgba(117, 103, 240, 0.45);
 }
 
 /* Delikatna poświata kart przy najechaniu */
 .card-glow:hover {
-  box-shadow: 0 10px 30px -10px rgba(168, 85, 247, 0.45), 0 0 0 1px rgba(34, 211, 238, 0.5);
+  box-shadow: 0 10px 30px -10px rgba(117, 103, 240, 0.45), 0 0 0 1px rgba(157, 147, 245, 0.5);
 }
