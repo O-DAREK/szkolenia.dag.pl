@@ -33,10 +33,11 @@
 }
 
 /* Przyciski główne (klasa bg-accent w nagłówku, formularzach, cookies, CTA):
-   gradient fiolet → jasny fiolet i ciemny tekst dla kontrastu. Reguła stoi po
-   @tailwind utilities, więc nadpisuje text-white i kolor tła. */
+   gradient fiolet → jasny fiolet i ciemny tekst dla kontrastu (start #7d70f1,
+   o odcień jaśniejszy od #7567f0: kontrast tekstu 4,86:1 zamiast 4,41:1, WCAG AA).
+   Reguła stoi po @tailwind utilities, więc nadpisuje text-white i kolor tła. */
 .bg-accent {
-  background-image: linear-gradient(90deg, #7567f0, #9d93f5);
+  background-image: linear-gradient(90deg, #7d70f1, #9d93f5);
   border-color: transparent !important;
   color: #10121b !important;
 }
