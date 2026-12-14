@@ -21,6 +21,21 @@ const jsonLd = {
     addressLocality: "Warszawa",
     addressCountry: "PL",
   },
+  hasCredential: {
+    "@type": "EducationalOccupationalCredential",
+    name: "Certyfikat Standardu Usług Szkoleniowo-Rozwojowych Polskiej Izby Firm Szkoleniowych (SUS 3.0)",
+    credentialCategory: "certyfikat jakości usług szkoleniowych",
+    identifier: "DEKRA/SUS/001429",
+    dateCreated: "2026-09-23",
+    expires: "2029-09-22",
+    url: "https://soc.dag.pl/dokumenty/certyfikat-sus-3-0.pdf",
+    image: "https://soc.dag.pl/img/certyfikat-sus-3-0-miniatura.jpg",
+    recognizedBy: {
+      "@type": "Organization",
+      name: "DEKRA Certification Sp. z o.o.",
+      url: "https://www.dekra-certification.com.pl",
+    },
+  },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Kursy cyberbezpieczeństwa",
@@ -66,6 +81,23 @@ export default function Home() {
             <br />
             firmy z kursami DAG
           </h1>
+          <p className="mt-6">
+            <a
+              href="#certyfikat"
+              className="inline-flex items-center gap-3 rounded-full border border-accent/40 py-1.5 pl-1.5 pr-4 text-left text-sm text-muted transition-colors hover:border-accent hover:text-main"
+            >
+              <Image
+                src="/img/logo-sus-3-0.png"
+                alt=""
+                width={32}
+                height={32}
+                className="h-8 w-8 shrink-0 rounded-[6px]"
+              />
+              <span>
+                Certyfikat jakości <strong className="font-semibold text-main">SUS 3.0</strong> Polskiej Izby Firm Szkoleniowych
+              </span>
+            </a>
+          </p>
         </section>
 
         {/* SEKCJA KART KURSÓW */}
@@ -152,7 +184,7 @@ export default function Home() {
                   className="h-14 w-14 shrink-0 rounded-lg"
                 />
                 <h2 className="font-display text-2xl font-bold text-gradient">
-                  Certyfikat jakości SUS 3.0
+                  Czy szkolenia DAG mają certyfikat jakości?
                 </h2>
               </div>
               <p className="mb-5 text-muted">
