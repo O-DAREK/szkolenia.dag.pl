@@ -123,6 +123,65 @@ export default function Home() {
             ))}
           </div>
         </section>
+
+        {/* SEKCJA CERTYFIKATU SUS 3.0 */}
+        <section id="certyfikat" className="mx-auto max-w-[1000px] scroll-mt-24 px-6 pb-20 md:px-10">
+          <div className="grid items-center gap-8 rounded-lg border border-white/5 bg-card p-7 md:grid-cols-[220px_1fr] md:p-10">
+            <a
+              href="/dokumenty/certyfikat-sus-3-0.pdf"
+              target="_blank"
+              rel="noopener"
+              title="Otwórz certyfikat SUS 3.0 (PDF)"
+              className="mx-auto block w-44 transition-transform duration-300 hover:-translate-y-1 md:w-full"
+            >
+              <Image
+                src="/img/certyfikat-sus-3-0-miniatura.jpg"
+                alt="Certyfikat SUS 3.0 wydany przez DEKRA Certification dla DAG s.c., nr DEKRA/SUS/001429 — otwiera PDF"
+                width={440}
+                height={622}
+                className="h-auto w-full rounded shadow-lg"
+              />
+            </a>
+            <div>
+              <div className="mb-4 flex items-center gap-4">
+                <Image
+                  src="/img/logo-sus-3-0.png"
+                  alt="Logo standardu SUS 3.0 Polskiej Izby Firm Szkoleniowych"
+                  width={56}
+                  height={56}
+                  className="h-14 w-14 shrink-0 rounded-lg"
+                />
+                <h2 className="font-display text-2xl font-bold text-gradient">
+                  Certyfikat jakości SUS 3.0
+                </h2>
+              </div>
+              <p className="mb-5 text-muted">
+                Tak. DAG s.c. posiada certyfikat Standardu Usług Szkoleniowo-Rozwojowych
+                Polskiej Izby Firm Szkoleniowych (SUS 3.0). Audyt przeprowadziła
+                niezależna jednostka DEKRA Certification Sp. z o.o., potwierdzając,
+                że wdrożyliśmy wymagania standardu i skutecznie je realizujemy.
+              </p>
+              <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+                <dt className="text-muted">Standard</dt>
+                <dd>SUS 3.0 (Polska Izba Firm Szkoleniowych)</dd>
+                <dt className="text-muted">Jednostka certyfikująca</dt>
+                <dd>DEKRA Certification Sp. z o.o.</dd>
+                <dt className="text-muted">Nr certyfikatu</dt>
+                <dd>DEKRA/SUS/001429</dd>
+                <dt className="text-muted">Ważność</dt>
+                <dd>od 23.09.2026 do 22.09.2029</dd>
+              </dl>
+              <a
+                href="/dokumenty/certyfikat-sus-3-0.pdf"
+                target="_blank"
+                rel="noopener"
+                className="mt-6 inline-block text-sm text-accent hover:underline"
+              >
+                Zobacz certyfikat (PDF) &rarr;
+              </a>
+            </div>
+          </div>
+        </section>
       </main>
 
       <SiteFooter />
