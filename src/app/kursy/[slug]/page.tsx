@@ -206,6 +206,16 @@ export default async function CoursePage({
                 </div>
               </>
             )}
+            {/* Wspólny kalendarz wszystkich stron DAG: /kalendarz przekierowuje na soc.dag.pl (public/.htaccess) */}
+            <p className="mt-6 text-sm text-muted">
+              Wolisz najpierw porozmawiać?{" "}
+              <a
+                href={`/kalendarz?z=${course.slug}`}
+                className="font-semibold text-accent hover:underline"
+              >
+                Umów spotkanie w kalendarzu &rarr;
+              </a>
+            </p>
             <div className="mt-6">
               <Link href="/#kursy" className="text-sm text-accent hover:underline">
                 &larr; Wszystkie kursy
