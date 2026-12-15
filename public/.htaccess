@@ -1,0 +1,5 @@
+# szkolenia.dag.pl — rezerwacja spotkań we wspólnym kalendarzu SOC (iCRM dostaje source=szkolenia-…)
+RewriteEngine On
+RewriteCond %{QUERY_STRING} (?:^|&)z=([a-z0-9-]{1,40})(?:&|$)
+RewriteRule ^kalendarz/?$ https://soc.dag.pl/kalendarz?source=szkolenia-%1 [R=302,L]
+RewriteRule ^kalendarz/?$ https://soc.dag.pl/kalendarz?source=szkolenia [R=302,L,QSD]
