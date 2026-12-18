@@ -3,6 +3,7 @@ import Link from "next/link";
 import { courses } from "@/data/courses";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { ChristmasLights } from "@/components/ChristmasLights";
 
 export const metadata: Metadata = {
   title: "Cennik",
@@ -119,8 +120,9 @@ export default function CennikPage() {
         {/* Szkolenie z AI */}
         <section
           id="szkolenie-ai"
-          className="mb-12 rounded-lg border border-accent/30 bg-card p-6 md:p-8"
+          className="relative mb-12 rounded-lg border border-accent/30 bg-card p-6 md:p-8"
         >
+          <ChristmasLights />
           <h2 className="text-2xl font-semibold">
             Szkolenie z AI dla pracowników: praktyka i bezpieczeństwo danych
           </h2>
