@@ -33,22 +33,32 @@ export default function CennikPage() {
           <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-white/10 text-muted">
-                <th scope="col" className="py-3 pr-4 font-medium">Kurs</th>
-                <th scope="col" className="py-3 pr-4 font-medium">Czas</th>
-                <th scope="col" className="py-3 pr-4 font-medium">Cena</th>
-                <th scope="col" className="py-3 font-medium"></th>
+                <th scope="col" className="py-3 pr-2 font-medium sm:pr-4">Kurs</th>
+                <th scope="col" className="hidden py-3 pr-4 font-medium sm:table-cell">Czas</th>
+                <th scope="col" className="py-3 pr-2 font-medium sm:pr-4">Cena</th>
+                <th scope="col" className="hidden py-3 font-medium sm:table-cell"></th>
               </tr>
             </thead>
             <tbody>
               {courses.map((c) => (
                 <tr key={c.slug} className="border-b border-white/5">
-                  <th scope="row" className="py-4 pr-4 font-semibold text-main">
-                    {c.title}
+                  <th scope="row" className="py-4 pr-2 font-semibold text-main sm:pr-4">
+                    <Link
+                      href={`/kursy/${c.slug}/`}
+                      className="rounded-sm hover:underline focus-visible:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      {c.title}
+                    </Link>
+                    {c.hours !== "Threat Hunting" && (
+                      <span className="mt-1 block text-xs font-normal text-muted sm:hidden">
+                        ~{c.hours}
+                      </span>
+                    )}
                   </th>
-                  <td className="py-4 pr-4 text-muted">
+                  <td className="hidden py-4 pr-4 text-muted sm:table-cell">
                     {c.hours === "Threat Hunting" ? "—" : `~${c.hours}`}
                   </td>
-                  <td className="py-4 pr-4">
+                  <td className="py-4 pr-2 sm:pr-4">
                     <span
                       className={
                         c.cost === "Bezpłatny"
@@ -59,7 +69,7 @@ export default function CennikPage() {
                       {c.price}
                     </span>
                   </td>
-                  <td className="py-4">
+                  <td className="hidden py-4 sm:table-cell">
                     <Link
                       href={`/kursy/${c.slug}/`}
                       className="text-sm text-accent hover:underline"
