@@ -22,20 +22,20 @@ export function SiteHeader({ cta = DEFAULT_CTA }: { cta?: Cta }) {
             className="h-7 w-auto md:h-9"
           />
         </Link>
-        <nav aria-label="Główna nawigacja" className="flex items-center gap-2 text-sm">
-          <Link href="/#kursy" className="mx-3 text-muted transition-colors hover:text-accent">
+        <nav aria-label="Główna nawigacja" className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm md:gap-2">
+          <Link href="/#kursy" className="whitespace-nowrap text-muted transition-colors hover:text-accent md:mx-3">
             KURSY
           </Link>
-          <Link href="/cennik/" className="mx-3 text-muted transition-colors hover:text-accent">
+          <Link href="/cennik/" className="whitespace-nowrap text-muted transition-colors hover:text-accent md:mx-3">
             CENNIK
           </Link>
-          <Link href="/o-nas/" className="mx-3 text-muted transition-colors hover:text-accent">
+          <Link href="/o-nas/" className="whitespace-nowrap text-muted transition-colors hover:text-accent md:mx-3">
             O NAS
           </Link>
-          <Link href="/faq/" className="mx-3 text-muted transition-colors hover:text-accent">
+          <Link href="/faq/" className="whitespace-nowrap text-muted transition-colors hover:text-accent md:mx-3">
             FAQ
           </Link>
-          <Link href="/kontakt/" className="mx-3 text-muted transition-colors hover:text-accent">
+          <Link href="/kontakt/" className="whitespace-nowrap text-muted transition-colors hover:text-accent md:mx-3">
             KONTAKT
           </Link>
         </nav>
