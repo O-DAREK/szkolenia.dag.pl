@@ -117,7 +117,7 @@ export default async function CoursePage({
                 {course.cost}
               </span>
             </div>
-            <h1 className="text-3xl font-bold md:text-4xl">{course.title}</h1>
+            <h1 className="break-words text-3xl font-bold max-[389px]:text-2xl md:text-4xl">{course.title}</h1>
             <p className="mt-4 max-w-2xl text-lg text-muted">{course.desc}</p>
           </header>
 
