@@ -302,6 +302,11 @@
     .gc-from,.gc-url{overflow-wrap:anywhere}
     .gc-course{font-size:24px}
   }
+  /* Najwęższe telefony: długie słowa („cyberbezpieczeństwa”, „średniozaawansowany”) mieszczą się w linii */
+  @media (max-width:359px){
+    .gc-course{font-size:21px}
+    .course:not(.course--main) h3{font-size:19px}
+  }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .btn,summary::after{transition:none}
