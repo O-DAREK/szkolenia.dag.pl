@@ -7,7 +7,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 export const metadata: Metadata = {
   title: "Cennik",
   description:
-    "Cennik kursów i szkoleń SOC.DAG (ceny netto). Kurs podstawowy bezpłatny, kurs średniozaawansowany 1 800 zł, szkolenie dla pracowników 250 zł za osobę, kurs Incident Response online 3 500 zł (grupa do 8 osób, w BUR z dofinansowaniem 50–80%). Szkolenia z AI: e-learning 149 zł za osobę, szkolenia zamknięte od 2 200 zł.",
+    "Cennik kursów i szkoleń SOC.DAG (ceny netto). Kurs podstawowy bezpłatny, kurs średniozaawansowany 1 800 zł, szkolenie dla pracowników 250 zł za osobę, kurs Incident Response online 3 500 zł (grupa do 8 osób, w BUR z dofinansowaniem 50–80%). Szkolenie z AI dla pracowników: zdalnie, 2 h, 150 zł netto za osobę.",
   alternates: { canonical: "/cennik/" },
 };
 
