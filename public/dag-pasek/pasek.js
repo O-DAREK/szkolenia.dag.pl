@@ -3,6 +3,20 @@
  * Wstawia na samą górę strony wiersz logotypów. Logo bieżącej strony jest jaśniejsze.
  * Ten sam plik jest na każdej stronie, w folderze /dag-pasek/ razem z logotypami.
  */
+/* Przełącznik „pracownik”: ?wewn=1 ustawia, ?wewn=0 kasuje ciasteczko dag_wewn dla całego .dag.pl.
+   Parametr znika z paska adresu, żeby nie dało się go skopiować klientowi. */
+(function(){
+  try{
+    var q = new URLSearchParams(location.search).get("wewn");
+    if(q !== "1" && q !== "0") return;
+    var c = "dag_wewn=internal; domain=.dag.pl; path=/; SameSite=Lax; Secure; max-age=";
+    document.cookie = c + (q === "1" ? "63072000" : "0");
+    var u = new URL(location.href);
+    u.searchParams.delete("wewn");
+    history.replaceState(null, "", u.pathname + u.search + u.hash);
+  }catch(e){}
+})();
+
 (function () {
   if (document.getElementById("dag-pasek")) {
     return;
