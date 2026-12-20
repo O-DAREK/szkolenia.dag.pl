@@ -50,6 +50,9 @@
     "#dag-pasek a:hover,#dag-pasek a:focus-visible{opacity:.8}" +
     "#dag-pasek a[aria-current]{opacity:1}" +
     "#dag-pasek img{display:block;height:16px;width:auto;max-width:none;margin:0;border:0}" +
+    "#dag-pasek .dag-pasek-anon{flex:none;font:500 11px/1 system-ui,-apple-system,'Segoe UI',sans-serif;" +
+    "letter-spacing:.04em;color:rgba(255,255,255,.45);white-space:nowrap}" +
+    "#dag-pasek .dag-pasek-anon[hidden]{display:none}" +
     "@media (max-width:480px){#dag-pasek{gap:18px;height:32px;padding:0 14px}" +
     "#dag-pasek img{height:13px}}" +
     (przesun || "");
@@ -77,6 +80,45 @@
     a.appendChild(img);
     pasek.appendChild(a);
   });
+
+  // Napis „anonimowo” za logotypami, gdy Google Analytics nie liczy tej wizyty:
+  // brak zgody na statystyki na bieżącej stronie albo przeglądarka oznaczona jako „pracownik”.
+  var zgody = {
+    dag: ["dag-zgoda", "tak"],
+    soc: ["soc-zgoda", "tak"],
+    os: ["os-zgoda", "tak"],
+    szkolenia: ["cookie-consent", "granted"]
+  };
+  var anonim = document.createElement("span");
+  anonim.className = "dag-pasek-anon";
+  anonim.textContent = "anonimowo";
+  pasek.appendChild(anonim);
+
+  function czyAnonimowo() {
+    if (/(?:^|;\s*)dag_wewn=internal/.test(document.cookie)) {
+      return true;
+    }
+    try {
+      if (localStorage.getItem("os-wewn") === "1") {
+        return true;
+      }
+      var z = zgody[biezaca];
+      return !z || localStorage.getItem(z[0]) !== z[1];
+    } catch (e) {
+      return true;
+    }
+  }
+
+  function odswiezAnonim() {
+    anonim.hidden = !czyAnonimowo();
+  }
+
+  odswiezAnonim();
+  // Po kliknięciu w baner zgody decyzja zapisuje się od razu, więc sprawdzamy ją chwilę później.
+  document.addEventListener("click", function () {
+    setTimeout(odswiezAnonim, 0);
+  }, true);
+  window.addEventListener("storage", odswiezAnonim);
 
   function ustawPrzesuniecie() {
     var odstep = Math.max(0, pasek.offsetHeight - window.pageYOffset);
