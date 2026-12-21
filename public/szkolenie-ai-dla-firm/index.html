@@ -310,6 +310,8 @@
   .consent-bar p{margin:0;max-width:52em;font-size:14px;line-height:1.55;color:var(--muted)}
   .consent-bar .btns{flex:none}
   .consent-bar button{cursor:pointer;background:none;font:inherit}
+  footer button.link{background:none;border:0;padding:0;font:inherit;color:var(--accent2);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  footer button.link:hover{color:var(--main)}
   @media (max-width:720px){.consent-bar .wrap{flex-direction:column;align-items:flex-start}}
   @media print{.consent-bar{display:none!important}}
 
@@ -595,7 +597,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 DAG · <a href="https://szkolenia.dag.pl/">szkolenia.dag.pl</a> · ceny netto w złotych</span>
-    <span><a href="https://szkolenia.dag.pl/regulamin/">Regulamin</a> · <a href="https://szkolenia.dag.pl/polityka-prywatnosci/">Polityka prywatności</a></span>
+    <span><a href="https://szkolenia.dag.pl/regulamin/">Regulamin</a> · <a href="https://szkolenia.dag.pl/polityka-prywatnosci/">Polityka prywatności</a> · <button type="button" class="link" id="cookie-settings">Ustawienia cookies</button></span>
   </div>
 </footer>
 
@@ -782,6 +784,7 @@
   }
   $('consent-yes').addEventListener('click', () => choose('granted'));
   $('consent-no').addEventListener('click', () => choose('denied'));
+  $('cookie-settings').addEventListener('click', () => { bar.hidden = false; });
   const stored = getConsent();
   if (stored === 'granted') loadGA();
   if (stored === 'denied') removeGACookies();
