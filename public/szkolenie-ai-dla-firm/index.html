@@ -303,6 +303,16 @@
     .gc-course{font-size:21px}
     .course:not(.course--main) h3{font-size:19px}
   }
+  /* --- zgoda na cookies (Google Analytics) --- */
+  .consent-bar{position:fixed;left:0;right:0;bottom:0;z-index:100;background:rgba(11,12,19,.96);border-top:1px solid var(--line);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .consent-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;padding-top:18px;padding-bottom:18px}
+  .consent-bar p{margin:0;max-width:52em;font-size:14px;line-height:1.55;color:var(--muted)}
+  .consent-bar .btns{flex:none}
+  .consent-bar button{cursor:pointer;background:none;font:inherit}
+  @media (max-width:720px){.consent-bar .wrap{flex-direction:column;align-items:flex-start}}
+  @media print{.consent-bar{display:none!important}}
+
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .btn,summary::after{transition:none}
@@ -589,6 +599,16 @@
   </div>
 </footer>
 
+<div class="consent-bar" id="consent-bar" role="dialog" aria-label="Zgoda na pliki cookie" aria-live="polite" hidden>
+  <div class="wrap">
+    <p>Używamy plików cookie Google Analytics (Google Tag), aby analizować ruch na stronie. To jedyne cookies, jakie zbieramy — nie stosujemy reklamowych ani śledzących. Bez Twojej zgody nie zapisujemy żadnych plików cookie. Szczegóły w <a href="https://szkolenia.dag.pl/polityka-prywatnosci/">polityce prywatności</a>.</p>
+    <div class="btns">
+      <button type="button" class="btn btn-ghost btn-sm" id="consent-no">Odrzucam</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="consent-yes">Akceptuję</button>
+    </div>
+  </div>
+</div>
+
 <div id="print-root"></div>
 
 <script>
@@ -698,6 +718,74 @@
       btn.textContent = 'Zamów szkolenie dla zespołu';
     }
   });
+
+  // Google Analytics dag.pl (G-15LCB84DFM): ładuje się dopiero po zgodzie.
+  // Decyzja w localStorage „cookie-consent” (granted | denied), ta sama co na całym szkolenia.dag.pl.
+  const GA_ID = 'G-15LCB84DFM';
+  const KEY = 'cookie-consent';
+  let gaLoaded = false;
+  function getConsent(){
+    try { return localStorage.getItem(KEY); } catch (x) { return null; }
+  }
+  function setConsent(v){
+    try { localStorage.setItem(KEY, v); } catch (x) { /* brak localStorage: decyzja do przeładowania */ }
+  }
+  // przeglądarka pracownika (ciasteczko dag_wewn z ?wewn=1): GA dostaje traffic_type=internal
+  function wewn(){
+    return /(?:^|;\s*)dag_wewn=internal/.test(document.cookie) || /[?&]wewn=1(?:&|$)/.test(location.search);
+  }
+  function loadGA(){
+    if (gaLoaded) return;
+    gaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    // tylko statystyki: funkcje reklamowe Google zawsze wyłączone
+    window.gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'granted'
+    });
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID, wewn() ? {traffic_type: 'internal'} : {});
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+  }
+  // usuwa ciasteczka GA (_ga i _ga_*) z domeny .dag.pl i z bieżącego hosta
+  function removeGACookies(){
+    const expired = '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+    document.cookie.split(';').forEach(c => {
+      const n = c.split('=')[0].trim();
+      if (n === '_ga' || n.startsWith('_ga_')) {
+        document.cookie = n + expired + '; domain=.dag.pl';
+        document.cookie = n + expired + '; domain=' + location.hostname;
+        document.cookie = n + expired;
+      }
+    });
+  }
+  const bar = $('consent-bar');
+  function choose(v){
+    const before = getConsent();
+    setConsent(v);
+    bar.hidden = true;
+    if (v === 'granted') {
+      loadGA();
+      return;
+    }
+    // wycofanie zgody: usuwamy ciasteczka i przeładowujemy, żeby wyłączyć działający tag
+    if (before === 'granted' || gaLoaded) {
+      removeGACookies();
+      location.reload();
+    }
+  }
+  $('consent-yes').addEventListener('click', () => choose('granted'));
+  $('consent-no').addEventListener('click', () => choose('denied'));
+  const stored = getConsent();
+  if (stored === 'granted') loadGA();
+  if (stored === 'denied') removeGACookies();
+  if (stored !== 'granted' && stored !== 'denied') bar.hidden = false;
 }
 </script>
 </body>
