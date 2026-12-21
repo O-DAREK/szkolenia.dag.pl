@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Szkolenie z bezpiecznego korzystania z AI dla firm | SZKOLENIA.DAG</title>
+<meta name="description" content="Pracownicy już używają AI: prywatne konta, darmowe czaty, wklejone umowy i dane klientów. Szkolenie dla zespołu z bezpiecznego korzystania z AI: 2 godziny, online, 150 zł netto za osobę.">
+<link rel="canonical" href="https://szkolenia.dag.pl/szkolenie-ai-dla-firm/">
+<link rel="icon" href="https://szkolenia.dag.pl/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://szkolenia.dag.pl/apple-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://szkolenia.dag.pl/szkolenie-ai-dla-firm/">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Podaruj zespołowi bezpieczne AI">
+<meta property="og:description" content="Shadow AI: pracownicy po cichu wklejają do czatów umowy i dane klientów. Zakaz nie działa, działają jasne zasady i przeszkolony zespół. 2 h online, 150 zł netto za osobę.">
+<meta property="og:image" content="https://szkolenia.dag.pl/img/kursy/szkolenie-ai-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "Organization","name": "DAG — szkolenia z cyberbezpieczeństwa","url": "https://szkolenia.dag.pl/","telephone": "+48 22 100 77 77","email": "kontakt@soc.dag.pl"},
+    {"@type": "Course","name": "Szkolenie z AI dla pracowników: praktyka i bezpieczeństwo danych","url": "https://szkolenia.dag.pl/szkolenie-ai-dla-firm/",
+     "description": "Szkolenie dla zespołów firm z bezpiecznego korzystania z narzędzi AI (ChatGPT, Copilot, Gemini): jakich danych nie wklejać, konta prywatne i firmowe, sprawdzanie odpowiedzi AI, ataki z użyciem AI, zasady korzystania z AI w firmie. 2 godziny, zdalnie, na żywo.",
+     "provider": {"@type": "Organization","name": "DAG","url": "https://szkolenia.dag.pl/"},
+     "offers": {"@type": "Offer","price": "150","priceCurrency": "PLN","description": "150 zł netto za osobę"},"inLanguage": "pl"}
+  ]
+}
+</script>
+<style>
+  /* Czcionki serwisu szkolenia.dag.pl (te same pliki, ta sama domena) */
+  @font-face{font-family:"Exo 2";font-style:normal;font-weight:600 700;font-display:swap;src:url(/_next/static/media/cd5bec9268da5b8d-s.p.woff2) format("woff2");
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:"Exo 2";font-style:normal;font-weight:600 700;font-display:swap;src:url(/_next/static/media/c8db6d45c695a7ab-s.p.woff2) format("woff2");
+    unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:Inter;font-style:normal;font-weight:300 700;font-display:swap;src:url(/_next/static/media/586e57b3d60ee73a-s.p.woff2) format("woff2");
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:Inter;font-style:normal;font-weight:300 700;font-display:swap;src:url(/_next/static/media/5d8150c9c1980af3-s.p.woff2) format("woff2");
+    unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+  :root{
+    --bg:#10121b; --band:#141730; --card:#181b3b;
+    --accent:#7567f0; --accent-dark:#5f51e6; --accent2:#9d93f5; --pink:#f472b6;
+    --main:#f1f5f9; --text:#cbd5f5; --muted:#a5b4fc; --footer:#0b0c13;
+    --line:rgba(157,147,245,.18); --line-2:rgba(157,147,245,.34);
+    --red:#e2405a; --green:#2fb67c; --gold:#fbbf24; --price:#fbbf24; --paper:#fffdf7;
+    --section-bg:var(--bg);
+    --display:"Exo 2",Inter,system-ui,"Segoe UI",sans-serif;
+    --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--main);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent2);text-underline-offset:3px}
+  a:hover{color:var(--main)}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+  h1,h2,h3{font-family:var(--display);font-weight:700;color:var(--main)}
+  section[id],details[id]{scroll-margin-top:110px}
+
+  /* --- nagłówek --- */
+  header.top{position:sticky;top:0;z-index:40;background:rgba(16,18,27,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;align-items:center;gap:28px;height:66px}
+  header.top .logo img{height:30px;width:auto}
+  header.top nav{margin-left:auto;display:flex;gap:26px}
+  header.top nav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
+  header.top nav a:hover{color:var(--main)}
+  .btn.btn-sm{padding:9px 16px;font-size:15px;border-radius:10px;box-shadow:none;white-space:nowrap}
+
+  /* --- lampki --- */
+  .lights{display:flex;justify-content:space-between;padding:0 12px;height:20px;overflow:hidden;
+    background:linear-gradient(#0000 7px,var(--line) 7px,var(--line) 8px,#0000 8px)}
+  .lights i{flex:none;width:8px;height:12px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:6px;animation:blink 2.4s ease-in-out infinite}
+  .lights i:nth-child(4n+1){background:var(--red);box-shadow:0 0 8px var(--red)}
+  .lights i:nth-child(4n+2){background:var(--gold);box-shadow:0 0 8px var(--gold);animation-delay:.6s}
+  .lights i:nth-child(4n+3){background:var(--green);box-shadow:0 0 8px var(--green);animation-delay:1.2s}
+  .lights i:nth-child(4n+4){background:var(--accent2);box-shadow:0 0 8px var(--accent2);animation-delay:1.8s}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+
+  /* --- hero --- */
+  .hero{position:relative;overflow:hidden;padding:80px 0 92px}
+  .hero::before{content:"";position:absolute;inset:-35% -12% auto auto;width:760px;height:760px;
+    background:radial-gradient(circle,rgba(117,103,240,.32),transparent 65%);pointer-events:none}
+  .hero::after{content:"";position:absolute;left:-220px;bottom:-320px;width:640px;height:640px;
+    background:radial-gradient(circle,rgba(226,64,90,.16),transparent 65%);pointer-events:none}
+  .snow{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:
+      radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),
+      radial-gradient(3px 3px at 120px 80px,rgba(255,255,255,.85) 50%,transparent 51%),
+      radial-gradient(2px 2px at 220px 160px,#fff 50%,transparent 51%),
+      radial-gradient(3px 3px at 320px 40px,rgba(255,255,255,.6) 50%,transparent 51%),
+      radial-gradient(2px 2px at 60px 220px,rgba(255,255,255,.9) 50%,transparent 51%),
+      radial-gradient(2px 2px at 280px 260px,rgba(255,255,255,.7) 50%,transparent 51%);
+    background-size:360px 300px;animation:snow 18s linear infinite}
+  @keyframes snow{from{background-position:0 0}to{background-position:60px 600px}}
+  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center}
+  h1{font-size:clamp(38px,5.3vw,62px);line-height:1.05;margin:0 0 22px;letter-spacing:-.015em}
+  h1 .grad{background:linear-gradient(90deg,var(--accent2),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:20px;line-height:1.55;color:var(--text);max-width:33em;margin:0 0 32px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 24px;border-radius:12px;
+    font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.01em;text-decoration:none;text-align:center;
+    transition:background-color .15s,border-color .15s,transform .15s}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 28px rgba(117,103,240,.35)}
+  .btn-primary:hover{background:var(--accent-dark);color:#fff;transform:translateY(-1px)}
+  .btn-ghost{border:1px solid var(--line-2);color:var(--main)}
+  .btn-ghost:hover{border-color:var(--accent2);color:var(--main);background:rgba(157,147,245,.08)}
+
+  /* --- odliczanie --- */
+  .count{margin-top:40px;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+  .count p{margin:0;color:var(--muted);font-size:15px}
+  .cd{display:flex;gap:8px}
+  .cd div{background:rgba(24,27,59,.85);border:1px solid rgba(251,191,36,.28);border-radius:12px;min-width:62px;padding:7px 6px 6px;text-align:center}
+  .cd b{display:block;font-family:var(--display);font-size:27px;line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums}
+  .cd span{font-size:12px;color:var(--muted)}
+  .cd-done{font-family:var(--display);font-size:22px;font-weight:700;color:var(--gold)}
+  .count-note{margin:14px 0 0;font-size:15px;color:var(--muted)}
+
+  /* --- prezent na kłódkę (hero) --- */
+  .present{position:relative;width:100%;max-width:420px;margin-left:auto}
+  .present svg{width:100%;height:auto;display:block;overflow:visible}
+  .present .tag-t{font-family:var(--display);font-weight:700}
+  .shackle{animation:shackle .55s cubic-bezier(.3,1.5,.5,1) .9s both}
+  @keyframes shackle{from{transform:translateY(-13px)}to{transform:translateY(0)}}
+  .lockglow{opacity:0;animation:lockglow 1.6s ease-out 1.35s both}
+  @keyframes lockglow{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+
+  /* --- sekcje --- */
+  section{padding:88px 0}
+  .band{--section-bg:var(--band);background:var(--band);border-block:1px solid var(--line)}
+  h2{font-size:clamp(28px,3.6vw,40px);line-height:1.12;margin:0 0 14px;letter-spacing:-.01em}
+  .sub{color:var(--muted);max-width:40em;margin:0 0 44px;font-size:18px}
+
+  /* --- certyfikat jakości --- */
+  section.trust-sec{padding:0}
+  .trust{display:flex;gap:18px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:16px 22px;background:rgba(24,27,59,.6)}
+  .trust img{width:52px;height:52px;border-radius:10px;flex:none}
+  .trust p{margin:0;font-size:15px;color:var(--text)}
+  .trust b{color:var(--main);font-weight:600}
+
+  /* --- dlaczego --- */
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .why article{border-top:2px solid var(--line-2);padding-top:24px}
+  .why .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(157,147,245,.13);color:var(--accent2)}
+  .why .ico svg{width:24px;height:24px}
+  .why h3{margin:18px 0 8px;font-size:21px;line-height:1.25}
+  .why p{margin:0;color:var(--text);font-size:16px}
+
+  /* --- program szkolenia --- */
+  .prog{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 32px;margin:0;padding:0;counter-reset:p}
+  .prog li{list-style:none;position:relative;padding:14px 0 14px 52px;border-bottom:1px solid var(--line);color:var(--text)}
+  .prog li::before{counter-increment:p;content:counter(p);position:absolute;left:0;top:12px;width:34px;height:34px;border-radius:10px;
+    background:rgba(157,147,245,.13);color:var(--accent2);font-family:var(--display);font-weight:700;display:grid;place-items:center}
+  .prog b{color:var(--main);font-weight:600}
+  .facts{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 28px}
+  .facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 20px}
+  .facts span{display:block;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .facts b{font-family:var(--display);font-size:22px;color:var(--main)}
+  .facts b.gold{color:var(--gold)}
+
+  /* --- formularz zamówienia --- */
+  .order{max-width:680px;margin:32px auto 0;text-align:left}
+  .order .row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .order .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--text);font-weight:400;margin:0 0 12px}
+  .order .consent input{width:18px;height:18px;flex:none;margin:2px 0 0;padding:0;accent-color:var(--accent)}
+  .order .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .order button.btn:disabled{opacity:.6;cursor:wait}
+  .order .order-ok{text-align:center;padding:12px 0}
+  .order .order-ok b{display:block;font-family:var(--display);font-size:22px;color:var(--gold);margin-bottom:6px}
+  .order .order-ok p{margin:0 auto}
+  .order .order-err{color:#fca5a5;font-size:15px;margin:0 0 12px;max-width:none}
+
+  /* --- karty kursów --- */
+  .courses{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:22px}
+  .course{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+  .course--main{background:linear-gradient(180deg,#242868,var(--card) 60%);border-color:rgba(157,147,245,.55);box-shadow:0 24px 60px rgba(117,103,240,.2)}
+  .course img{aspect-ratio:16/9;object-fit:cover;width:100%}
+  .course .body{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+  .level{font-family:var(--display);font-size:15px;font-weight:600;color:var(--pink)}
+  .course h3{margin:4px 0 6px;font-size:23px;line-height:1.2}
+  .course--main h3{font-size:28px}
+  .meta{color:var(--muted);font-size:14px;margin-bottom:16px}
+  .for{border-left:3px solid var(--accent);padding:2px 0 2px 12px;font-size:15px;color:var(--text);margin-bottom:16px}
+  .course ul{padding-left:18px;margin:0 0 20px;color:var(--text);font-size:15px}
+  .course li{margin-bottom:5px}
+  .course li::marker{color:var(--accent2)}
+  .price{margin-top:auto;font-family:var(--display);font-size:24px;font-weight:700;color:var(--price);line-height:1.2}
+  .price small{display:block;font-family:var(--sans);font-size:13px;font-weight:400;color:var(--muted);margin-top:4px}
+  .course .btn{margin-top:18px;width:100%}
+  .badge{display:inline-block;background:rgba(47,182,124,.16);color:#5fd6a0;border-radius:6px;padding:2px 9px;font-family:var(--sans);font-size:13px;font-weight:600;margin-left:8px;vertical-align:middle}
+  .price-note{margin:22px 0 0;color:var(--muted);font-size:15px}
+
+  /* --- kroki --- */
+  .path{display:grid;grid-template-columns:repeat(4,1fr);counter-reset:s;margin:20px 0 0;padding:0}
+  .path li{list-style:none;position:relative;padding:32px 24px 0 0;border-top:2px solid var(--line-2)}
+  .path li::before{counter-increment:s;content:counter(s);position:absolute;top:-19px;left:0;width:36px;height:36px;border-radius:50%;
+    background:var(--section-bg);border:2px solid var(--accent);color:var(--main);font-family:var(--display);font-weight:700;display:grid;place-items:center;font-size:16px}
+  .path li:last-child::before{background:var(--accent)}
+  .path h3{margin:0 0 6px;font-size:19px}
+  .path p{margin:0;color:var(--text);font-size:15px}
+
+  /* --- komu --- */
+  .who{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 32px}
+  .who div{padding:14px 0 14px 18px;border-left:3px solid var(--pink);color:var(--text)}
+  .who b{color:var(--main);font-weight:600}
+
+  /* --- pytania --- */
+  details{max-width:860px;border-bottom:1px solid var(--line)}
+  details:first-of-type{border-top:1px solid var(--line)}
+  summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px 0;
+    font-family:var(--display);font-weight:600;font-size:19px;line-height:1.35}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";flex:none;width:10px;height:10px;margin-right:6px;border-right:2px solid var(--accent2);border-bottom:2px solid var(--accent2);
+    transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+  details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+  summary:hover{color:var(--accent2)}
+  details p{color:var(--text);margin:0 0 22px;max-width:48em}
+
+  /* --- wezwanie do działania --- */
+  .cta{background:linear-gradient(120deg,#4a1a2e,#272266 50%,#1a1d44);border:1px solid var(--line-2);border-radius:24px;padding:56px 48px;text-align:center}
+  .cta h2{margin-bottom:12px}
+  .cta p{color:var(--text);max-width:36em;margin:0 auto 28px}
+  .cta .btns{justify-content:center}
+  .contact{margin-top:26px;color:var(--muted);font-size:15px;display:flex;gap:6px 26px;justify-content:center;flex-wrap:wrap}
+
+  footer{background:var(--footer);padding:32px 0;color:var(--muted);font-size:14px;margin-top:48px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  /* --- kalkulator --- */
+  .calc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 32px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+  .calc label{display:block;font-family:var(--display);font-weight:600;font-size:19px;margin-bottom:12px}
+  .calc label span{color:var(--gold)}
+  .calc input[type=range]{width:100%;accent-color:var(--gold);height:32px}
+  .calc .out{text-align:right;min-width:11ch}
+  .calc .out b{display:block;font-family:var(--display);font-size:48px;color:var(--gold);line-height:1.05;font-variant-numeric:tabular-nums}
+  .calc .out span{color:var(--muted);font-size:14px}
+  .calc small{display:block;color:var(--muted);margin-top:10px;font-size:14px}
+
+  /* --- kartka / certyfikat do wydruku --- */
+  .maker{display:grid;grid-template-columns:.85fr 1.15fr;gap:36px;align-items:start}
+  .maker>*{min-width:0}
+  .form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+  .form .f{margin-bottom:16px}
+  .form label{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+  .form input,.form select,.form textarea{width:100%;background:var(--bg);color:var(--main);border:1px solid var(--line-2);
+    border-radius:10px;padding:11px 12px;font:inherit;font-size:16px}
+  .form input:focus,.form select:focus,.form textarea:focus{border-color:var(--accent2)}
+  .form textarea{min-height:100px;resize:vertical}
+  .form .hint{font-size:14px;color:var(--muted);margin:8px 0 0}
+  .form button.btn{border:0;cursor:pointer;width:100%;margin-top:4px}
+  .gc{background:var(--paper);color:#1b1d2e;border-radius:18px;border-top:12px solid var(--red);padding:26px 30px 24px;position:relative;
+    box-shadow:0 30px 60px rgba(0,0,0,.4);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .gc-top{display:flex;justify-content:space-between;gap:12px;font-family:var(--display);font-size:15px;font-weight:700}
+  .gc-top span:first-child{color:#c22c46}
+  .gc-top span:last-child{color:#5f51e6}
+  .gc-for{font-family:var(--display);font-size:22px;font-weight:600;margin:18px 0 2px}
+  .gc-course{font-family:var(--display);font-size:29px;line-height:1.15;font-weight:700;color:#3d32b8;margin:0 0 6px}
+  .gc-meta{font-size:15px;color:#4b5068;margin:0}
+  .gc-msg{font-size:17px;font-style:italic;border-left:4px solid var(--gold);padding:2px 0 2px 14px;margin:18px 0;white-space:pre-line;overflow-wrap:anywhere}
+  .gc-bottom{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end;border-top:1px dashed #c9cbe0;padding-top:16px}
+  .gc-from{font-family:var(--display);font-size:18px;font-weight:600;margin:0 0 8px}
+  .gc-url{font-size:13px;color:#4b5068;margin:0}
+  .gc-qr{width:104px;height:104px}
+  .gc-qr svg{width:100%;height:100%;display:block}
+  #print-root{display:none}
+  @media print{
+    @page{size:A5 landscape;margin:10mm}
+    body{background:#fff}
+    body.print-card>*:not(#print-root){display:none!important}
+    body.print-card #print-root{display:block!important}
+    #print-root .gc{box-shadow:none;border:1px solid #d6d8e8;border-top:12px solid #e2405a}
+  }
+
+  @media (max-width:900px){
+    header.top nav{display:none}
+    header.top .btn-sm{margin-left:auto}
+    .hero{padding:52px 0 64px}
+    .hero .wrap,.why,.courses,.who,.maker,.prog,.order .row{grid-template-columns:1fr}
+    .present{margin:0 auto;max-width:360px}
+    .why{gap:32px}
+    .path{grid-template-columns:1fr 1fr;row-gap:44px}
+    .calc{grid-template-columns:1fr;gap:20px}.calc .out{text-align:left}
+    .trust{align-items:flex-start}
+    .cta{padding:36px 22px}
+    section{padding:64px 0}
+  }
+  @media (max-width:520px){
+    header.top .logo img{height:22px}
+    header.top .wrap{gap:14px}
+    .btn.btn-sm{padding:8px 12px;font-size:14px}
+    .path{grid-template-columns:1fr}
+    .cd div{min-width:56px}
+    .gc{padding:22px 20px 20px}
+    .gc-bottom{grid-template-columns:minmax(0,1fr) auto}
+    .gc-from,.gc-url{overflow-wrap:anywhere}
+    .gc-course{font-size:24px}
+  }
+  /* Najwęższe telefony: długie słowa („cyberbezpieczeństwa”, „średniozaawansowany”) mieszczą się w linii */
+  @media (max-width:359px){
+    .gc-course{font-size:21px}
+    .course:not(.course--main) h3{font-size:19px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn,summary::after{transition:none}
+    .snow{display:none}
+    .lights i,.shackle,.lockglow{animation:none}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="https://szkolenia.dag.pl/" aria-label="SZKOLENIA.DAG — strona główna">
+      <img src="https://szkolenia.dag.pl/logo-szkolenia-dag-biale.png" alt="SZKOLENIA.DAG" width="1839" height="240">
+    </a>
+    <nav aria-label="Na tej stronie">
+      <a href="#zagrozenia">Zagrożenia</a>
+      <a href="#program">Program</a>
+      <a href="#koszt">Koszt</a>
+      <a href="#certyfikat">Certyfikat-prezent</a>
+      <a href="#faq">Pytania</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#zamow">Zamów szkolenie</a>
+  </div>
+  <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</header>
+
+<main>
+
+  <section class="hero" aria-labelledby="h1">
+    <div class="snow" aria-hidden="true"></div>
+    <div class="wrap">
+      <div>
+        <h1 id="h1">Twoi pracownicy już używają AI.<br><span class="grad">Czy wiesz, do czego?</span></h1>
+        <p class="lead">Prywatne konta, darmowe czaty, wklejone umowy i dane klientów: to „shadow AI”, czyli korzystanie z AI po cichu, bez zasad i bez wiedzy firmy. Zakaz nie działa. Działają jasne zasady i przeszkolony zespół.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="#zamow">Zamów szkolenie dla zespołu</a>
+          <a class="btn btn-ghost" href="#koszt">Policz koszt</a>
+        </div>
+        <div class="count" id="count" aria-live="off">
+          <p id="cd-label">Do Wigilii zostało:</p>
+          <div class="cd" id="cd">
+            <div><b id="cd-d">–</b><span>dni</span></div>
+            <div><b id="cd-h">–</b><span>godz.</span></div>
+            <div><b id="cd-m">–</b><span>min</span></div>
+            <div><b id="cd-s">–</b><span>sek.</span></div>
+          </div>
+        </div>
+        <p class="count-note">Certyfikat-prezent dla zespołu <a href="#certyfikat">wydrukujecie od razu</a>, a termin szkolenia ustalimy razem.</p>
+      </div>
+      <div class="present" role="img" aria-label="Prezent zamknięty na kłódkę, z bilecikiem: Dla zespołu, bezpieczne AI">
+        <svg viewBox="0 50 360 270" aria-hidden="true">
+          <defs>
+            <linearGradient id="pBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f78"/><stop offset="1" stop-color="#191c46"/></linearGradient>
+            <linearGradient id="pLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#383e98"/><stop offset="1" stop-color="#272c72"/></linearGradient>
+            <linearGradient id="pRib" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b92a43"/><stop offset=".5" stop-color="#e2405a"/><stop offset="1" stop-color="#b92a43"/></linearGradient>
+            <radialGradient id="pGlow"><stop offset="0" stop-color="#fbbf24" stop-opacity=".6"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
+          </defs>
+          <ellipse cx="170" cy="302" rx="134" ry="12" fill="#000" opacity=".4"/>
+          <rect x="50" y="146" width="240" height="152" rx="10" fill="url(#pBox)" stroke="rgba(157,147,245,.35)"/>
+          <rect x="50" y="206" width="240" height="22" fill="#d23651"/>
+          <rect x="156" y="146" width="28" height="152" fill="url(#pRib)"/>
+          <rect x="38" y="116" width="264" height="38" rx="8" fill="url(#pLid)" stroke="rgba(157,147,245,.45)"/>
+          <rect x="156" y="116" width="28" height="38" fill="url(#pRib)"/>
+          <circle class="lockglow" cx="170" cy="118" r="70" fill="url(#pGlow)"/>
+          <path class="shackle" d="M157 104 V86 a13 13 0 0 1 26 0 V104" fill="none" stroke="#fbbf24" stroke-width="7" stroke-linecap="round"/>
+          <rect x="144" y="100" width="52" height="42" rx="8" fill="#fbbf24"/>
+          <rect x="144" y="100" width="52" height="9" rx="4" fill="#fde08a" opacity=".55"/>
+          <circle cx="170" cy="117" r="5.5" fill="#191c46"/>
+          <path d="M167.4 120 h5.2 l1.6 11 h-8.4 z" fill="#191c46"/>
+          <path d="M192 138 C 222 152, 206 214, 229 244" fill="none" stroke="#cbd5f5" stroke-width="1.6" opacity=".85"/>
+          <g transform="rotate(-8 286 236)">
+            <path d="M216 236 L234 200 H350 a6 6 0 0 1 6 6 V266 a6 6 0 0 1 -6 6 H234 Z" fill="#fffdf7"/>
+            <circle cx="228" cy="236" r="4" fill="#10121b"/>
+            <text x="246" y="226" font-size="12" fill="#4b5068" font-family="Inter,system-ui,sans-serif">Dla zespołu:</text>
+            <text class="tag-t" x="246" y="247" font-size="16" fill="#1b1d2e">bezpieczne</text>
+            <text class="tag-t" x="246" y="266" font-size="16" fill="#1b1d2e">AI</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-sec" aria-label="Certyfikat jakości">
+    <div class="wrap">
+      <div class="trust">
+        <img src="https://szkolenia.dag.pl/img/logo-sus-3-0.png" alt="Logo standardu SUS 3.0 Polskiej Izby Firm Szkoleniowych" width="56" height="56" loading="lazy">
+        <p><b>Certyfikat jakości SUS 3.0 Polskiej Izby Firm Szkoleniowych.</b> Audyt: DEKRA Certification Sp. z o.o., nr DEKRA/SUS/001429, ważny do 22.09.2029. <a href="https://szkolenia.dag.pl/dokumenty/certyfikat-sus-3-0.pdf" target="_blank" rel="noopener">Zobacz certyfikat (PDF)</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="zagrozenia" aria-labelledby="h-why">
+    <div class="wrap">
+      <h2 id="h-why">Czym grozi shadow AI w firmie?</h2>
+      <p class="sub">Pracownicy korzystają z AI, bo to im pomaga w pracy. Problem zaczyna się wtedy, gdy robią to bez zasad: firma nie wie, co trafia do czatów i co z nich wychodzi do klientów.</p>
+      <div class="why">
+        <article>
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
+          <h3>Wyciek danych klientów i umów</h3>
+          <p>Umowa, oferta czy tabela z danymi klientów wklejona do darmowego czatu wychodzi poza firmę. Nie wiadomo, gdzie zostanie zapisana i kto będzie miał do niej dostęp.</p>
+        </article>
+        <article>
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+          <h3>Prywatne konta poza kontrolą firmy</h3>
+          <p>Rozmowy z AI zostają na prywatnym koncie pracownika. Firma nie ma do nich dostępu, nie ustawia prywatności i historii, a po odejściu pracownika dane odchodzą razem z nim.</p>
+        </article>
+        <article>
+          <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14h.01"/></svg></div>
+          <h3>Odpowiedzi AI wysłane bez sprawdzenia</h3>
+          <p>AI potrafi pewnym tonem podać nieprawdę. Jeśli taka odpowiedź trafi do klienta bez sprawdzenia, za błąd odpowiada firma, a nie czat.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="program" aria-labelledby="h-program">
+    <div class="wrap">
+      <h2 id="h-program">Czego nauczy się zespół?</h2>
+      <p class="sub">Szkolenie pokazuje, jak korzystać z narzędzi AI (ChatGPT, Copilot, Gemini) w codziennej pracy, nie narażając danych firmy. Bez wiedzy technicznej.</p>
+      <!-- TODO Darek: program do akceptacji (7 punktów poniżej). -->
+      <ol class="prog">
+        <li><b>Jakich danych nie wklejać</b> do narzędzi AI i jak je anonimizować</li>
+        <li><b>Konto prywatne a firmowe</b>: ustawienia prywatności i historii</li>
+        <li><b>Które narzędzia są bezpieczne</b>, a które ryzykowne</li>
+        <li><b>Halucynacje</b>: jak sprawdzać odpowiedzi AI, zanim trafią do klienta</li>
+        <li><b>Ataki z użyciem AI</b>: phishing pisany przez AI, podrobiony głos i wideo</li>
+        <li><b>Praktyka</b>: bezpieczne prompty do codziennej pracy</li>
+        <li><b>Zasady korzystania z AI w firmie</b>: co powinno być w prostych zasadach</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="koszt" aria-labelledby="h-koszt">
+    <div class="wrap">
+      <h2 id="h-koszt">Ile kosztuje szkolenie z AI dla zespołu?</h2>
+      <p class="sub">150 zł netto za osobę. Szkolenie trwa 2 godziny i odbywa się zdalnie, na żywo. Przesuń suwak, żeby policzyć koszt dla Waszego zespołu.</p>
+      <div class="facts">
+        <div><span>Czas</span><b>2 h</b></div>
+        <div><span>Forma</span><b>online, na żywo</b></div>
+        <div><span>Cena</span><b class="gold">150 zł netto / os.</b></div>
+      </div>
+      <div class="calc">
+        <div>
+          <label for="ppl">Liczba osób: <span id="ppl-v">10</span></label>
+          <!-- TODO Darek: cennik nie podaje limitu grupy; suwak do 50 osób tylko do wyliczenia kosztu. -->
+          <input type="range" id="ppl" min="1" max="50" value="10">
+          <small>Terminy ustalamy indywidualnie. Większy zespół? Napiszcie, przygotujemy wycenę.</small>
+        </div>
+        <div class="out" aria-live="polite">
+          <b id="sum">1 500 zł</b>
+          <span>netto za cały zespół</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="certyfikat" aria-labelledby="h-cert">
+    <div class="wrap">
+      <h2 id="h-cert">Certyfikat-prezent do wręczenia zespołowi</h2>
+      <p class="sub">Szkolenie odbędzie się później, ale prezent możecie wręczyć już na firmowej Wigilii. Wpiszcie nazwę zespołu i życzenia, a potem wydrukujcie certyfikat.</p>
+      <div class="maker">
+        <form class="form" id="gc-form" autocomplete="off">
+          <div class="f">
+            <label for="gc-in-for">Dla kogo</label>
+            <input id="gc-in-for" maxlength="50" placeholder="np. Zespół Sprzedaży">
+          </div>
+          <div class="f">
+            <label for="gc-in-from">Od kogo</label>
+            <input id="gc-in-from" maxlength="50" placeholder="np. Zarząd firmy">
+          </div>
+          <div class="f">
+            <label for="gc-in-msg">Życzenia</label>
+            <textarea id="gc-in-msg" maxlength="220">Dziękujemy za ten rok. W następnym korzystamy z AI mądrze i bezpiecznie. Wesołych Świąt!</textarea>
+          </div>
+          <button type="button" class="btn btn-primary" id="gc-print">Wydrukuj certyfikat</button>
+          <p class="hint">Certyfikat jest dedykacją do wręczenia, a nie potwierdzeniem zakupu. Szkolenie zamawiacie <a href="#zamow">przez formularz</a> lub telefonicznie. Puste pola zostaną na wydruku do wpisania ręcznie.</p>
+        </form>
+        <div class="gc" id="gc-card" aria-label="Podgląd certyfikatu">
+          <div class="gc-top"><span>Prezent świąteczny dla zespołu</span><span>SZKOLENIA.DAG</span></div>
+          <p class="gc-for">Dla: <span id="gc-for"></span></p>
+          <p class="gc-course">Szkolenie z bezpiecznego korzystania z AI</p>
+          <p class="gc-meta">2 h · online, na żywo · bez technicznego żargonu</p>
+          <p class="gc-msg" id="gc-msg"></p>
+          <div class="gc-bottom">
+            <div>
+              <p class="gc-from">Od: <span id="gc-from"></span></p>
+              <p class="gc-url">Zeskanuj kod i zobacz program szkolenia:<br>szkolenia.dag.pl/szkolenie-ai-dla-firm</p>
+            </div>
+            <div class="gc-qr" id="gc-qr" role="img" aria-label="Kod QR do strony szkolenia z AI dla firm"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-path">
+    <div class="wrap">
+      <h2 id="h-path">Jak to wygląda krok po kroku?</h2>
+      <p class="sub">Zamawiacie przed Świętami, a termin szkolenia ustalamy razem, tak żeby pasował zespołowi.</p>
+      <ol class="path">
+        <li><h3>Kontakt</h3><p>Wypełniacie formularz lub dzwonicie i mówicie, ile osób chcecie przeszkolić.</p></li>
+        <li><h3>Termin</h3><p>Ustalamy dzień i godzinę, na przykład na początek nowego roku.</p></li>
+        <li><h3>Szkolenie</h3><p>2 godziny online, na żywo: praktyka na narzędziach, z których zespół korzysta na co dzień.</p></li>
+        <li><h3>Bezpieczne AI w 2027</h3><p>Zespół wie, czego nie wklejać do AI, jak sprawdzać odpowiedzi i jak rozpoznać atak.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="h-faq">
+    <div class="wrap">
+      <h2 id="h-faq">Najczęstsze pytania firm</h2>
+      <details>
+        <summary>Czy pracownicy muszą mieć wiedzę techniczną?</summary>
+        <p>Nie. Szkolenie jest dla wszystkich pracowników, także bez technicznego tła. Wystarczy, że korzystają z komputera i internetu.</p>
+      </details>
+      <details>
+        <summary>Jak wygląda szkolenie?</summary>
+        <!-- TODO Darek: na jakiej platformie (Zoom, Teams?) i czy uczestnicy dostają materiały lub zaświadczenie? -->
+        <p>To 2 godziny zdalnie, na żywo, z prowadzącym. Pracownicy mogą zadawać pytania w trakcie. Termin ustalamy indywidualnie.</p>
+      </details>
+      <details>
+        <summary>Ile kosztuje i ile osób może wziąć udział?</summary>
+        <!-- TODO Darek: czy jest limit uczestników w jednej grupie? Cennik go nie podaje. -->
+        <p>150 zł netto za osobę. Liczbę uczestników ustalamy przy zamówieniu. Koszt dla Waszego zespołu policzycie <a href="#koszt">kalkulatorem</a>.</p>
+      </details>
+      <details>
+        <summary>Jakie narzędzia AI omawiamy?</summary>
+        <p>Te, z których pracownicy korzystają najczęściej: ChatGPT, Copilot i Gemini. Pokazujemy, jak używać ich w codziennej pracy, nie narażając danych firmy.</p>
+      </details>
+      <details>
+        <summary>Czy po szkoleniu będziemy mieć zasady korzystania z AI w firmie?</summary>
+        <!-- TODO Darek: czy dajemy gotowy wzór zasad (regulaminu AI), czy tylko omawiamy, co w nim powinno być? -->
+        <p>Na szkoleniu omawiamy, co powinno być w prostych zasadach korzystania z AI w firmie, żeby pracownicy wiedzieli, co wolno, a czego nie.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="zamow" aria-labelledby="h-cta">
+    <div class="wrap">
+      <div class="cta">
+        <h2 id="h-cta">Podarujcie zespołowi bezpieczne AI</h2>
+        <p>Zostawcie kontakt: ustalimy liczbę osób i termin szkolenia. Odpowiemy najszybciej, jak to możliwe.</p>
+        <div class="order">
+          <form class="form" id="order-form" novalidate>
+            <div class="hp" aria-hidden="true">
+              <label for="o-gotcha">Nie wypełniaj</label>
+              <input id="o-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="row">
+              <div class="f">
+                <label for="o-name">Imię i nazwisko</label>
+                <input id="o-name" name="name" required autocomplete="name">
+              </div>
+              <div class="f">
+                <label for="o-email">Adres e-mail</label>
+                <input id="o-email" name="email" type="email" required autocomplete="email">
+              </div>
+            </div>
+            <div class="f">
+              <label for="o-msg">Wiadomość</label>
+              <textarea id="o-msg" name="message" required placeholder="np. liczba osób, nazwa firmy, telefon, preferowany termin"></textarea>
+            </div>
+            <label class="consent"><input type="checkbox" name="consent_processing" value="tak" required><span>Wyrażam zgodę na przetwarzanie moich danych osobowych przez DAG s.c. w celu obsługi mojego zgłoszenia (RODO). Administrator: DAG s.c. *</span></label>
+            <label class="consent"><input type="checkbox" name="consent_marketing" value="tak"><span>Wyrażam zgodę na przetwarzanie moich danych osobowych przez DAG s.c. w celach marketingowych obejmujących prezentowanie usług SOC.DAG (opcjonalnie).</span></label>
+            <p class="order-err" id="order-err" role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary" id="order-btn">Zamów szkolenie dla zespołu</button>
+          </form>
+          <div class="order-ok" id="order-ok" role="status" hidden>
+            <b>Dziękujemy za zgłoszenie!</b>
+            <p>Odezwiemy się najszybciej, jak to możliwe, żeby ustalić liczbę osób i termin.</p>
+          </div>
+        </div>
+        <div class="contact"><span>Telefon: <a href="tel:+48221007777">22 100 77 77</a></span><span>E-mail: <a href="mailto:kontakt@soc.dag.pl">kontakt@soc.dag.pl</a></span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 DAG · <a href="https://szkolenia.dag.pl/">szkolenia.dag.pl</a> · ceny netto w złotych</span>
+    <span><a href="https://szkolenia.dag.pl/regulamin/">Regulamin</a> · <a href="https://szkolenia.dag.pl/polityka-prywatnosci/">Polityka prywatności</a></span>
+  </div>
+</footer>
+
+<div id="print-root"></div>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, '0');
+  function tick(){
+    const now = new Date();
+    const y = now.getFullYear();
+    const eve = new Date(y, 11, 24);
+    const ms = eve - now;
+    // licznik tylko w okresie świątecznym: najwyżej 60 dni przed Wigilią, do końca 26 XII
+    if (now >= new Date(y, 11, 27) || ms > 60 * 86400000) { $('count').hidden = true; return; }
+    if (ms <= 0) {
+      $('cd-label').textContent = '';
+      $('cd').innerHTML = '<span class="cd-done">🎄 Wesołych Świąt!</span>';
+      return;
+    }
+    const t = Math.floor(ms / 1000);
+    $('cd-d').textContent = Math.floor(t / 86400);
+    $('cd-h').textContent = pad(Math.floor(t % 86400 / 3600));
+    $('cd-m').textContent = pad(Math.floor(t % 3600 / 60));
+    $('cd-s').textContent = pad(t % 60);
+    setTimeout(tick, 1000 - now.getMilliseconds());
+  }
+  tick();
+
+  const ppl = $('ppl');
+  const fmt = new Intl.NumberFormat('pl-PL', {useGrouping: 'always'});
+  function calc(){
+    const n = +ppl.value;
+    $('ppl-v').textContent = n;
+    $('sum').textContent = fmt.format(n * 150) + ' zł';
+  }
+  ppl.addEventListener('input', calc);
+  calc();
+
+  // certyfikat-prezent: podgląd na żywo i wydruk
+  const QR = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 37 37\" shape-rendering=\"crispEdges\"><path fill=\"#fffdf7\" d=\"M0 0h37v37H0z\"/><path stroke=\"#10121b\" d=\"M2 2.5h7m2 0h1m6 0h1m1 0h2m1 0h1m1 0h1m2 0h7M2 3.5h1m5 0h1m2 0h1m1 0h2m2 0h2m1 0h1m1 0h1m3 0h1m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m2 0h3m4 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h1m3 0h1m5 0h1m3 0h2m2 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h10m2 0h2m1 0h1m2 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h1m3 0h1m1 0h1m2 0h1m1 0h1m1 0h2m3 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h1m3 0h1m3 0h1m1 0h5m1 0h1M2 10.5h1m1 0h5m5 0h3m2 0h1m1 0h1m2 0h3m1 0h5M2 11.5h3m1 0h2m3 0h3m1 0h1m2 0h2m1 0h2m2 0h1m2 0h2m1 0h2m1 0h1M2 12.5h1m2 0h1m2 0h2m2 0h8m2 0h3m2 0h1m2 0h1m1 0h2M3 13.5h5m3 0h1m1 0h1m1 0h1m3 0h2m2 0h3m4 0h4M2 14.5h2m2 0h1m1 0h6m2 0h1m1 0h1m3 0h1m2 0h3m1 0h3m2 0h1M3 15.5h2m1 0h1m2 0h1m3 0h1m3 0h1m2 0h1m4 0h1m2 0h1m2 0h4M2 16.5h1m1 0h3m1 0h4m1 0h3m1 0h2m1 0h1m1 0h1m1 0h1m1 0h3m2 0h3M2 17.5h1m2 0h2m3 0h1m1 0h1m2 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1M3 18.5h1m2 0h1m1 0h1m1 0h2m1 0h5m1 0h1m4 0h1m1 0h2m1 0h2m3 0h1M4 19.5h1m2 0h1m1 0h1m4 0h2m2 0h1m1 0h3m2 0h1m1 0h3m1 0h2m1 0h1M2 20.5h3m3 0h1m2 0h4m1 0h2m2 0h1m3 0h1m2 0h4m1 0h2M2 21.5h2m2 0h2m2 0h2m10 0h5m2 0h4m1 0h1M3 22.5h1m1 0h4m1 0h4m1 0h2m3 0h1m2 0h1m1 0h3m1 0h3m1 0h2M2 23.5h3m5 0h2m1 0h3m1 0h3m2 0h1m2 0h1m2 0h2m1 0h1m2 0h1M2 24.5h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m6 0h1m1 0h1m7 0h3M2 25.5h1m1 0h3m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h5m2 0h8M2 26.5h1m4 0h3m1 0h6m1 0h4m2 0h7m2 0h2M10 27.5h1m1 0h1m1 0h1m3 0h5m3 0h1m3 0h1m1 0h1m1 0h1M2 28.5h7m2 0h1m1 0h2m1 0h4m4 0h3m1 0h1m1 0h1m1 0h2M2 29.5h1m5 0h1m1 0h1m3 0h2m3 0h4m2 0h2m3 0h4M2 30.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h3m2 0h4m1 0h6m1 0h1M2 31.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h3m1 0h2m2 0h1m3 0h1m2 0h1m1 0h1m1 0h1M2 32.5h1m1 0h3m1 0h1m1 0h2m2 0h6m2 0h2m3 0h3m1 0h2M2 33.5h1m5 0h1m2 0h2m2 0h1m1 0h1m5 0h2m5 0h3M2 34.5h7m1 0h1m1 0h1m1 0h1m1 0h4m6 0h2m1 0h1m3 0h1\"/></svg>";
+  const BLANK = '______________________';
+  $('gc-qr').innerHTML = QR;
+  function card(){
+    $('gc-for').textContent = $('gc-in-for').value.trim() || BLANK;
+    $('gc-from').textContent = $('gc-in-from').value.trim() || BLANK;
+    $('gc-msg').textContent = $('gc-in-msg').value.trim();
+    $('gc-msg').hidden = !$('gc-msg').textContent;
+  }
+  $('gc-form').addEventListener('input', card);
+  card();
+  $('gc-print').addEventListener('click', () => {
+    const root = $('print-root');
+    const copy = $('gc-card').cloneNode(true);
+    copy.removeAttribute('id');
+    copy.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    root.replaceChildren(copy);
+    document.body.classList.add('print-card');
+    window.print();
+  });
+  window.addEventListener('afterprint', () => {
+    document.body.classList.remove('print-card');
+    $('print-root').replaceChildren();
+  });
+
+  // zamówienie: ten sam endpoint 4D i te same pola co formularz kontaktowy (src/lib/send4d.ts);
+  // „form” mówi w iCRM, że zgłoszenie dotyczy szkolenia AI, „page” — z której strony przyszło
+  const ENDPOINT_4D = 'https://serwus.dag.pl/4DACTION/soc_formularz';
+  const order = $('order-form');
+  order.addEventListener('submit', async e => {
+    e.preventDefault();
+    const err = $('order-err');
+    err.hidden = true;
+    if (!order.reportValidity()) return;
+    const data = new FormData(order);
+    // pułapka na boty: udajemy sukces i nic nie wysyłamy
+    if (data.get('_gotcha')) {
+      order.hidden = true;
+      $('order-ok').hidden = false;
+      return;
+    }
+    const body = {
+      name: String(data.get('name') || '').trim(),
+      email: String(data.get('email') || '').trim(),
+      message: String(data.get('message') || '').trim(),
+      consent_processing: data.get('consent_processing') ? 'tak' : 'nie',
+      consent_marketing: data.get('consent_marketing') ? 'tak' : 'nie',
+      form: 'Szkolenie AI dla firm',
+      source: 'szkolenia.dag.pl',
+      page: location.pathname,
+      sentAt: new Date().toISOString()
+    };
+    const btn = $('order-btn');
+    btn.disabled = true;
+    btn.textContent = 'Wysyłanie…';
+    try {
+      const res = await fetch(ENDPOINT_4D, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      order.hidden = true;
+      $('order-ok').hidden = false;
+    } catch (x) {
+      err.textContent = 'Nie udało się wysłać zgłoszenia. Spróbujcie ponownie albo zadzwońcie: 22 100 77 77.';
+      err.hidden = false;
+      btn.disabled = false;
+      btn.textContent = 'Zamów szkolenie dla zespołu';
+    }
+  });
+}
+</script>
+</body>
+</html>

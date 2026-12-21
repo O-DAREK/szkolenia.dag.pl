@@ -158,7 +158,11 @@ export default function CennikPage() {
             </div>
           </div>
           <p className="mt-4 text-sm text-muted">
-            Terminy ustalamy indywidualnie.
+            Terminy ustalamy indywidualnie.{" "}
+            {/* Zwykły link, nie <Link>: strona jest statycznym plikiem z public/ */}
+            <a href="/szkolenie-ai-dla-firm/" className="text-accent hover:underline">
+              Szczegóły
+            </a>
           </p>
         </section>
 

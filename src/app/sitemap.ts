@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/kontakt/",
     "/regulamin/",
     "/polityka-prywatnosci/",
+    "/szkolenie-ai-dla-firm/",
   ];
   const coursePaths = courses.map((c) => `/kursy/${c.slug}/`);
 
